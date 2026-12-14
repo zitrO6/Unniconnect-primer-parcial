@@ -1,0 +1,24 @@
+ACTIVIDAD 3 - UNNICONNECT
+
+Proyecto: university-a-api
+Actividad: patrón Adapter, transformación al contrato AcademicRecord y comunicación HTTP.
+
+Verificaciones ya realizadas en el equipo de desarrollo:
+- npm ci: instalación completada.
+- npm run build: compilación completada.
+- npm test -- --runInBand: 3 suites y 8 pruebas aprobadas.
+- GET /api/centralizer/academic-records/UA-2026-001/preview: transformación comprobada.
+- GET /api/students: consulta local comprobada.
+
+Prueba HTTP local adicional:
+1. Terminal 1: npm run mock:centralizer
+2. Terminal 2:
+   $env:UNICONNECT_CENTRALIZER_URL = "http://127.0.0.1:3002"
+   $env:UNICONNECT_CENTRALIZER_PATH = "/api/academic-records"
+   $env:UNIVERSITY_CODE = "UA"
+   $env:UNIVERSITY_NAME = "Universidad A"
+   npm run start:dev
+3. Terminal 3:
+   Invoke-RestMethod -Method Post -Uri "http://localhost:3001/api/centralizer/academic-records/UA-2026-001/sync"
+
+El receptor local es un simulador de prueba, no el centralizador oficial. La URL y el endpoint oficiales no fueron proporcionados en la consigna recibida y deben confirmarse antes de afirmar una integración real.
